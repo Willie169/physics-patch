@@ -1005,13 +1005,13 @@
 \DeclareDocumentCommand\evlb{}{\evaluatedbracket}
 
 
-\DeclareDocumentCommand\poissonbracket{ s t\big t\Big t\bigg t\Bigg m }{\braces#1#2#3#4#5{\lbrace}{\rbrace}{#6,#7}} % Poisson bracket [same as anti-commutator]
+\DeclareDocumentCommand\poissonbracket{ s t\big t\Big t\bigg t\Bigg m m }{\braces#1#2#3#4#5{\lbrace}{\rbrace}{#6,#7}} % Poisson bracket [same as anti-commutator]
 \DeclareDocumentCommand\pb{}{\poissonbracket} % Shorthand for \poissonbracket
 
 % Commutators
-\DeclareDocumentCommand\commutator{ s t\big t\Big t\bigg t\Bigg m }{\braces#1#2#3#4#5{\lbrack}{\rbrack}{#6,#7}} % Commutator
+\DeclareDocumentCommand\commutator{ s t\big t\Big t\bigg t\Bigg m m }{\braces#1#2#3#4#5{\lbrack}{\rbrack}{#6,#7}} % Commutator
 \DeclareDocumentCommand\comm{}{\commutator} % Shorthand for \commutator
-\DeclareDocumentCommand\anticommutator{ s t\big t\Big t\bigg t\Bigg m }{\braces#1#2#3#4#5{\lbrace}{\rbrace}{#6,#7}} % Anticommutator [same as Poisson bracket]
+\DeclareDocumentCommand\anticommutator{ s t\big t\Big t\bigg t\Bigg m m }{\braces#1#2#3#4#5{\lbrace}{\rbrace}{#6,#7}} % Anticommutator [same as Poisson bracket]
 \DeclareDocumentCommand\acommutator{}{\anticommutator} % Shorthand for \anticommutator
 \DeclareDocumentCommand\acomm{}{\anticommutator} % Shorthand for \anticommutator
 
