@@ -1045,7 +1045,23 @@
 \DeclareDocumentCommand\argopen{s}{\IfBooleanTF{#1}{\mathopen{}\mathclose\bgroup}{\mathopen{}\mathclose\bgroup\left}} % Special open grouping for argument of a function
 \DeclareDocumentCommand\argclose{s}{\IfBooleanTF{#1}{\egroup}{\aftergroup\egroup\right}} % Special close grouping for argument of a function
 
-\DeclareDocumentCommand\order{ s t\big t\Big t\bigg t\Bigg m }{\fbraces#1#2#3#4#5{\lparen}{\rparen}{\ordersymbol}{#6}} % Order notation -> O(x^2)
+\DeclareDocumentCommand\order{ s t\big t\Big t\bigg t\Bigg m }
+{ % Order notation -> O(x^2)
+	\ordersymbol
+	\IfBooleanTF{#1}
+	{\argopen\lparen\smash{#6}\argclose\rparen\vphantom{#6}}
+	{
+		\IfBooleanTF{#4}{\argopen*\bigl\lparen{#6}\argclose*\bigr\rparen}{
+			\IfBooleanTF{#5}{\argopen*\Bigl\lparen{#6}\argclose*\Bigr\rparen}{
+				\IfBooleanTF{#6}{\argopen*\biggl\lparen{#6}\argclose*\biggr\rparen}{
+					\IfBooleanTF{#7}
+					{\argopen*\Biggl\lparen{#6}\argclose*\Biggr\rparen}
+					{\argopen\lparen{#6}\argclose\rparen}
+				}
+			}
+		}
+	}
+}
 
 % Vertical evaluation bar
 \DeclareDocumentCommand\evaluated{ s g d[| d(| }
