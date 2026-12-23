@@ -1051,10 +1051,10 @@
 	\IfBooleanTF{#1}
 	{\argopen\lparen\smash{#6}\argclose\rparen\vphantom{#6}}
 	{
-		\IfBooleanTF{#4}{\argopen*\bigl\lparen{#6}\argclose*\bigr\rparen}{
-			\IfBooleanTF{#5}{\argopen*\Bigl\lparen{#6}\argclose*\Bigr\rparen}{
-				\IfBooleanTF{#6}{\argopen*\biggl\lparen{#6}\argclose*\biggr\rparen}{
-					\IfBooleanTF{#7}
+		\IfBooleanTF{#2}{\argopen*\bigl\lparen{#6}\argclose*\bigr\rparen}{
+			\IfBooleanTF{#3}{\argopen*\Bigl\lparen{#6}\argclose*\Bigr\rparen}{
+				\IfBooleanTF{#4}{\argopen*\biggl\lparen{#6}\argclose*\biggr\rparen}{
+					\IfBooleanTF{#5}
 					{\argopen*\Biggl\lparen{#6}\argclose*\Biggr\rparen}
 					{\argopen\lparen{#6}\argclose\rparen}
 				}
