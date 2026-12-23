@@ -362,11 +362,112 @@
 \fi
 
 % Bracing
-\DeclareDocumentCommand\absolutevalue{ s t\big t\Big t\bigg t\Bigg m }{\IfBooleanTF{#1}{\braces*}{\braces}\IfBooleanT{#2}{\big}\IfBooleanT{#3}{\Big}\IfBooleanT{#4}{\bigg}\IfBooleanT{#5}{\Bigg}{\lvert}{\rvert}{#6}} % Absolute value/complex modulus
+\DeclareDocumentCommand\braces{ s t\big t\Big t\bigg t\Bigg m m m }
+{ % General braces with automatic and manual sizing
+	\IfBooleanTF{#1}
+	{\left#6\smash{#8}\right#7\vphantom{#8}}
+	{
+		\IfBooleanTF{#2}{\bigl#6{#8}\bigr#7}{
+			\IfBooleanTF{#3}{\Bigl#6{#8}\Bigr#7}{
+				\IfBooleanTF{#4}{\biggl#6{#8}\biggr#7}{
+					\IfBooleanTF{#5}
+					{\Biggl#6{#8}\Biggr#7}
+					{\left#6{#8}\right#7}
+				}
+			}
+		}
+	}
+}
+\DeclareDocumentCommand\brc{}{\braces}
+
+\DeclareDocumentCommand\fbraces{ s t\big t\Big t\bigg t\Bigg m m m m }
+{ % Function braces with automatic and manual sizing
+	#8
+	\IfBooleanTF{#1}
+	{\argopen#6\smash{#9}\argclose#7\vphantom{#9}}
+	{
+		\IfBooleanTF{#2}{\argopen*\bigl#6{#9}\argclose*\bigr#7}{
+			\IfBooleanTF{#3}{\argopen*\Bigl#6{#9}\argclose*\Bigr#7}{
+				\IfBooleanTF{#4}{\argopen*\biggl#6{#9}\argclose*\biggr#7}{
+					\IfBooleanTF{#5}
+					{\argopen*\Biggl#6{#9}\argclose*\Biggr#7}
+					{\argopen#6{#9}\argclose#7}
+				}
+			}
+		}
+	}
+}
+\DeclareDocumentCommand\fbrc{}{\fbraces}
+
+\DeclareDocumentCommand\absolutevalue{ s t\big t\Big t\bigg t\Bigg m }
+{
+	\IfBooleanTF{#1}
+	{\left\lvert\smash{#6}\right\rvert\vphantom{#6}}
+	{
+		\IfBooleanTF{#2}{\bigl\lvert{#6}\bigr\rvert}{
+			\IfBooleanTF{#3}{\Bigl\lvert{#6}\Bigr\rvert}{
+				\IfBooleanTF{#4}{\biggl\lvert{#6}\biggr\rvert}{
+					\IfBooleanTF{#5}
+					{\Biggl\lvert{#6}\Biggr\rvert}
+					{\left\lvert{#6}\right\rvert}
+				}
+			}
+		}
+	}
+}
+% Absolute value/complex modulus
 \DeclareDocumentCommand\abs{}{\absolutevalue} % Shorthand for \absolutevalue
-\DeclareDocumentCommand\norm{ s t\big t\Big t\bigg t\Bigg m }{\IfBooleanTF{#1}{\braces*}{\braces}\IfBooleanT{#2}{\big}\IfBooleanT{#3}{\Big}\IfBooleanT{#4}{\bigg}\IfBooleanT{#5}{\Bigg}{\lVert}{\rVert}{#6}}
-\DeclareDocumentCommand\floor{ s t\big t\Big t\bigg t\Bigg m }{\IfBooleanTF{#1}{\braces*}{\braces}\IfBooleanT{#2}{\big}\IfBooleanT{#3}{\Big}\IfBooleanT{#4}{\bigg}\IfBooleanT{#5}{\Bigg}{\lfloor}{\rfloor}{#6}}
-\DeclareDocumentCommand\ceil{ s t\big t\Big t\bigg t\Bigg m }{\IfBooleanTF{#1}{\braces*}{\braces}\IfBooleanT{#2}{\big}\IfBooleanT{#3}{\Big}\IfBooleanT{#4}{\bigg}\IfBooleanT{#5}{\Bigg}{\lceil}{\rceil}{#6}}
+\DeclareDocumentCommand\norm{ s t\big t\Big t\bigg t\Bigg m }
+{
+	\IfBooleanTF{#1}
+	{\left\lVert\smash{#6}\right\rVert\vphantom{#6}}
+	{
+		\IfBooleanTF{#2}{\bigl\lVert{#6}\bigr\rVert}{
+			\IfBooleanTF{#3}{\Bigl\lVert{#6}\Bigr\rVert}{
+				\IfBooleanTF{#4}{\biggl\lVert{#6}\biggr\rVert}{
+					\IfBooleanTF{#5}
+					{\Biggl\lVert{#6}\Biggr\rVert}
+					{\left\lVert{#6}\right\rVert}
+				}
+			}
+		}
+	}
+}
+
+\DeclareDocumentCommand\floor{ s t\big t\Big t\bigg t\Bigg m }
+{
+	\IfBooleanTF{#1}
+	{\left\lfloor\smash{#6}\right\rfloor\vphantom{#6}}
+	{
+		\IfBooleanTF{#2}{\bigl\lfloor{#6}\bigr\rfloor}{
+			\IfBooleanTF{#3}{\Bigl\lfloor{#6}\Bigr\rfloor}{
+				\IfBooleanTF{#4}{\biggl\lfloor{#6}\biggr\rfloor}{
+					\IfBooleanTF{#5}
+					{\Biggl\lfloor{#6}\Biggr\rfloor}
+					{\left\lfloor{#6}\right\rfloor}
+				}
+			}
+		}
+	}
+}
+
+\DeclareDocumentCommand\ceil{ s t\big t\Big t\bigg t\Bigg m }
+{
+	\IfBooleanTF{#1}
+	{\left\lceil\smash{#6}\right\rceil\vphantom{#6}}
+	{
+		\IfBooleanTF{#2}{\bigl\lceil{#6}\bigr\rceil}{
+			\IfBooleanTF{#3}{\Bigl\lceil{#6}\Bigr\rceil}{
+				\IfBooleanTF{#4}{\biggl\lceil{#6}\biggr\rceil}{
+					\IfBooleanTF{#5}
+					{\Biggl\lceil{#6}\Biggr\rceil}
+					{\left\lceil{#6}\right\rceil}
+				}
+			}
+		}
+	}
+}
+
 \DeclareDocumentCommand{\quantity}{ t\big t\Big t\bigg t\Bigg o d() d|| d<> g }
 { % Flexible automatic bracketing of an expression in [] or () or || or <> or {}
 	% Handles manual override of sizing
@@ -421,12 +522,108 @@
 \let\PTqty\quantity
 \let\PHqty\quantity
 \let\ITqty\quantity
-\DeclareDocumentCommand\pqty{ s t\big t\Big t\bigg t\Bigg m }{\IfBooleanTF{#1}{\braces*}{\braces}\IfBooleanT{#2}{\big}\IfBooleanT{#3}{\Big}\IfBooleanT{#4}{\bigg}\IfBooleanT{#5}{\Bigg}{\lparen}{\rparen}{#6}}
-\DeclareDocumentCommand\bqty{ s t\big t\Big t\bigg t\Bigg m }{\IfBooleanTF{#1}{\braces*}{\braces}\IfBooleanT{#2}{\big}\IfBooleanT{#3}{\Big}\IfBooleanT{#4}{\bigg}\IfBooleanT{#5}{\Bigg}{\lbrack}{\rbrack}{#6}}
-\DeclareDocumentCommand\Bqty{ s t\big t\Big t\bigg t\Bigg m }{\IfBooleanTF{#1}{\braces*}{\braces}\IfBooleanT{#2}{\big}\IfBooleanT{#3}{\Big}\IfBooleanT{#4}{\bigg}\IfBooleanT{#5}{\Bigg}{\lbrace}{\rbrace}{#6}}
-\DeclareDocumentCommand\vqty{ s t\big t\Big t\bigg t\Bigg m }{\IfBooleanTF{#1}{\braces*}{\braces}\IfBooleanT{#2}{\big}\IfBooleanT{#3}{\Big}\IfBooleanT{#4}{\bigg}\IfBooleanT{#5}{\Bigg}{\lvert}{\rvert}{#6}}
-\DeclareDocumentCommand\Vqty{ s t\big t\Big t\bigg t\Bigg m }{\IfBooleanTF{#1}{\braces*}{\braces}\IfBooleanT{#2}{\big}\IfBooleanT{#3}{\Big}\IfBooleanT{#4}{\bigg}\IfBooleanT{#5}{\Bigg}{\lVert}{\rVert}{#6}}
-\DeclareDocumentCommand\aqty{ s t\big t\Big t\bigg t\Bigg m }{\IfBooleanTF{#1}{\braces*}{\braces}\IfBooleanT{#2}{\big}\IfBooleanT{#3}{\Big}\IfBooleanT{#4}{\bigg}\IfBooleanT{#5}{\Bigg}{\langle}{\rangle}{#6}}
+\DeclareDocumentCommand\pqty{ s t\big t\Big t\bigg t\Bigg m }
+{
+	\IfBooleanTF{#1}
+	{\left\lparen\smash{#6}\right\rparen\vphantom{#6}}
+	{
+		\IfBooleanTF{#2}{\bigl\lparen{#6}\bigr\rparen}{
+			\IfBooleanTF{#3}{\Bigl\lparen{#6}\Bigr\rparen}{
+				\IfBooleanTF{#4}{\biggl\lparen{#6}\biggr\rparen}{
+					\IfBooleanTF{#5}
+					{\Biggl\lparen{#6}\Biggr\rparen}
+					{\left\lparen{#6}\right\rparen}
+				}
+			}
+		}
+	}
+}
+
+\DeclareDocumentCommand\bqty{ s t\big t\Big t\bigg t\Bigg m }
+{
+	\IfBooleanTF{#1}
+	{\left\lbrack\smash{#6}\right\rbrack\vphantom{#6}}
+	{
+		\IfBooleanTF{#2}{\bigl\lbrack{#6}\bigr\rbrack}{
+			\IfBooleanTF{#3}{\Bigl\lbrack{#6}\Bigr\rbrack}{
+				\IfBooleanTF{#4}{\biggl\lbrack{#6}\biggr\rbrack}{
+					\IfBooleanTF{#5}
+					{\Biggl\lbrack{#6}\Biggr\rbrack}
+					{\left\lbrack{#6}\right\rbrack}
+				}
+			}
+		}
+	}
+}
+
+\DeclareDocumentCommand\Bqty{ s t\big t\Big t\bigg t\Bigg m }
+{
+	\IfBooleanTF{#1}
+	{\left\lbrace\smash{#6}\right\rbrace\vphantom{#6}}
+	{
+		\IfBooleanTF{#2}{\bigl\lbrace{#6}\bigr\rbrace}{
+			\IfBooleanTF{#3}{\Bigl\lbrace{#6}\Bigr\rbrace}{
+				\IfBooleanTF{#4}{\biggl\lbrace{#6}\biggr\rbrace}{
+					\IfBooleanTF{#5}
+					{\Biggl\lbrace{#6}\Biggr\rbrace}
+					{\left\lbrace{#6}\right\rbrace}
+				}
+			}
+		}
+	}
+}
+
+\DeclareDocumentCommand\vqty{ s t\big t\Big t\bigg t\Bigg m }
+{
+	\IfBooleanTF{#1}
+	{\left\lvert\smash{#6}\right\rvert\vphantom{#6}}
+	{
+		\IfBooleanTF{#2}{\bigl\lvert{#6}\bigr\rvert}{
+			\IfBooleanTF{#3}{\Bigl\lvert{#6}\Bigr\rvert}{
+				\IfBooleanTF{#4}{\biggl\lvert{#6}\biggr\rvert}{
+					\IfBooleanTF{#5}
+					{\Biggl\lvert{#6}\Biggr\rvert}
+					{\left\lvert{#6}\right\rvert}
+				}
+			}
+		}
+	}
+}
+
+\DeclareDocumentCommand\Vqty{ s t\big t\Big t\bigg t\Bigg m }
+{
+	\IfBooleanTF{#1}
+	{\left\lVert\smash{#6}\right\rVert\vphantom{#6}}
+	{
+		\IfBooleanTF{#2}{\bigl\lVert{#6}\bigr\rVert}{
+			\IfBooleanTF{#3}{\Bigl\lVert{#6}\Bigr\rVert}{
+				\IfBooleanTF{#4}{\biggl\lVert{#6}\biggr\rVert}{
+					\IfBooleanTF{#5}
+					{\Biggl\lVert{#6}\Biggr\rVert}
+					{\left\lVert{#6}\right\rVert}
+				}
+			}
+		}
+	}
+}
+
+\DeclareDocumentCommand\aqty{ s t\big t\Big t\bigg t\Bigg m }
+{
+	\IfBooleanTF{#1}
+	{\left\langle\smash{#6}\right\rangle\vphantom{#6}}
+	{
+		\IfBooleanTF{#2}{\bigl\langle{#6}\bigr\rangle}{
+			\IfBooleanTF{#3}{\Bigl\langle{#6}\Bigr\rangle}{
+				\IfBooleanTF{#4}{\biggl\langle{#6}\biggr\rangle}{
+					\IfBooleanTF{#5}
+					{\Biggl\langle{#6}\Biggr\rangle}
+					{\left\langle{#6}\right\rangle}
+				}
+			}
+		}
+	}
+}
+
 
 \if@siintegrate
 	\RequirePackage{siunitx}
@@ -848,43 +1045,7 @@
 \DeclareDocumentCommand\argopen{s}{\IfBooleanTF{#1}{\mathopen{}\mathclose\bgroup}{\mathopen{}\mathclose\bgroup\left}} % Special open grouping for argument of a function
 \DeclareDocumentCommand\argclose{s}{\IfBooleanTF{#1}{\egroup}{\aftergroup\egroup\right}} % Special close grouping for argument of a function
 
-\DeclareDocumentCommand\braces{ s t\big t\Big t\bigg t\Bigg m m m }
-{ % General braces with automatic and manual sizing
-	\IfBooleanTF{#1}
-	{\left#6\smash{#8}\right#7\vphantom{#8}}
-	{
-		\IfBooleanTF{#2}{\bigl#6{#8}\bigr#7}{
-			\IfBooleanTF{#3}{\Bigl#6{#8}\Bigr#7}{
-				\IfBooleanTF{#4}{\biggl#6{#8}\biggr#7}{
-					\IfBooleanTF{#5}
-					{\Biggl#6{#8}\Biggr#7}
-					{\left#6{#8}\right#7}
-				}
-			}
-		}
-	}
-}
-\DeclareDocumentCommand\brc{}{\braces}
-
-\DeclareDocumentCommand\fbraces{ s t\big t\Big t\bigg t\Bigg m m m m }
-{ % Function braces with automatic and manual sizing
-	#8
-	\IfBooleanTF{#1}
-	{\argopen#6\smash{#9}\argclose#7\vphantom{#9}}
-	{
-		\IfBooleanTF{#2}{\argopen*\bigl#6{#9}\argclose*\bigr#7}{
-			\IfBooleanTF{#3}{\argopen*\Bigl#6{#9}\argclose*\Bigr#7}{
-				\IfBooleanTF{#4}{\argopen*\biggl#6{#9}\argclose*\biggr#7}{
-					\IfBooleanTF{#5}
-					{\argopen*\Biggl#6{#9}\argclose*\Biggr#7}
-					{\argopen#6{#9}\argclose#7}
-				}
-			}
-		}
-	}
-}
-
-\DeclareDocumentCommand\order{ s t\big t\Big t\bigg t\Bigg m }{\fIfBooleanTF{#1}{\braces*}{\braces}\IfBooleanT{#2}{\big}\IfBooleanT{#3}{\Big}\IfBooleanT{#4}{\bigg}\IfBooleanT{#5}{\Bigg}{\lparen}{\rparen}{\ordersymbol}{#6}} % Order notation -> O(x^2)
+\DeclareDocumentCommand\order{ s t\big t\Big t\bigg t\Bigg m }{\fbraces#1#2#3#4#5{\lparen}{\rparen}{\ordersymbol}{#6}} % Order notation -> O(x^2)
 
 % Vertical evaluation bar
 \DeclareDocumentCommand\evaluated{ s g d[| d(| }
@@ -1005,13 +1166,13 @@
 \DeclareDocumentCommand\evlb{}{\evaluatedbracket}
 
 
-\DeclareDocumentCommand\poissonbracket{ s t\big t\Big t\bigg t\Bigg m m }{\IfBooleanTF{#1}{\braces*}{\braces}\IfBooleanT{#2}{\big}\IfBooleanT{#3}{\Big}\IfBooleanT{#4}{\bigg}\IfBooleanT{#5}{\Bigg}{\lbrace}{\rbrace}{#6,#7}} % Poisson bracket [same as anti-commutator]
+\DeclareDocumentCommand\poissonbracket{ s t\big t\Big t\bigg t\Bigg m m }{\braces#1#2#3#4#5{\lbrace}{\rbrace}{#6,#7}} % Poisson bracket [same as anti-commutator]
 \DeclareDocumentCommand\pb{}{\poissonbracket} % Shorthand for \poissonbracket
 
 % Commutators
-\DeclareDocumentCommand\commutator{ s t\big t\Big t\bigg t\Bigg m m }{\IfBooleanTF{#1}{\braces*}{\braces}\IfBooleanT{#2}{\big}\IfBooleanT{#3}{\Big}\IfBooleanT{#4}{\bigg}\IfBooleanT{#5}{\Bigg}{\lbrack}{\rbrack}{#6,#7}} % Commutator
+\DeclareDocumentCommand\commutator{ s t\big t\Big t\bigg t\Bigg m m }{\braces#1#2#3#4#5{\lbrack}{\rbrack}{#6,#7}} % Commutator
 \DeclareDocumentCommand\comm{}{\commutator} % Shorthand for \commutator
-\DeclareDocumentCommand\anticommutator{ s t\big t\Big t\bigg t\Bigg m m }{\IfBooleanTF{#1}{\braces*}{\braces}\IfBooleanT{#2}{\big}\IfBooleanT{#3}{\Big}\IfBooleanT{#4}{\bigg}\IfBooleanT{#5}{\Bigg}{\lbrace}{\rbrace}{#6,#7}} % Anticommutator [same as Poisson bracket]
+\DeclareDocumentCommand\anticommutator{ s t\big t\Big t\bigg t\Bigg m m }{\braces#1#2#3#4#5{\lbrace}{\rbrace}{#6,#7}} % Anticommutator [same as Poisson bracket]
 \DeclareDocumentCommand\acommutator{}{\anticommutator} % Shorthand for \anticommutator
 \DeclareDocumentCommand\acomm{}{\anticommutator} % Shorthand for \anticommutator
 
